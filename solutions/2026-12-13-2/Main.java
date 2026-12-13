@@ -19,12 +19,12 @@ public class Main {
             minTime = Math.min(minTime, times[i]);
         }
 
-        int left = 0;
-        int right = minTime * M;
+        long left = 0;
+        long right = minTime * M;
 
         while(left < right){
-            int mid = left + (right - left) / 2;
-            int count = 0;
+            long mid = left + (right - left) / 2;
+            long count = 0;
 
             for(int time : times){
                 count += mid / time;
