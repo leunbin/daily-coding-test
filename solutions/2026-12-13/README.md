@@ -14,7 +14,7 @@ N개 배치 작업 - 시작 시간 & 종료 시각
 ```
 N : 작업 수
 Queue<Tasks> : 시작 시간 오름차순 정렬
-list<Integer> servers (서버의 작업이 끝나는 시간)
+PriorityQueue<Integer> servers (서버의 작업이 끝나는 시간)
 
 init = queue.poll()
 servers.add(init.end)
@@ -22,21 +22,16 @@ servers.add(init.end)
 while(!queue.isEmpty())
     now = queue.poll()
     
-    for(server : servers)
-        if(server > now.start)
-            continue;
-        else {
-            server = now.end
-            break;
-        }
-    
-    servers.add(now.end)
+    if(!servers.isEmpty() && servers.peek() <= now.start)
+        servers.poll()
+        
+    servers.offer(now.end)
 ```
 
 ## 복잡도
 
-- 시간 복잡도: O(N * M)
-- 공간 복잡도: O(N²)
+- 시간 복잡도: O(N log N)
+- 공간 복잡도: O(N)
 
 ## 구현
 

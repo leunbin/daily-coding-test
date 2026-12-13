@@ -18,7 +18,7 @@ public class Main {
 
         int N = Integer.parseInt(br.readLine());
         PriorityQueue<Task> tasks = new PriorityQueue<>((a,b) -> a.start - b.start);
-        ArrayList<Integer> servers = new ArrayList<>();
+        PriorityQueue<Integer> servers = new PriorityQueue<>();
 
         for(int i = 0; i<N; i++){
             StringTokenizer st = new StringTokenizer(br.readLine());
@@ -31,20 +31,14 @@ public class Main {
         Task init = tasks.poll();
         servers.add(init.end);
 
-        outer:
         while (!tasks.isEmpty()){
             Task now = tasks.poll();
 
-            for(int i = 0; i<servers.size(); i++){
-                int server = servers.get(i);
-
-                if(server <= now.start){
-                    servers.set(i, now.end);
-                    break outer;
-                }
+            if(!servers.isEmpty() && servers.peek() <= now.start){
+                servers.poll();
             }
 
-            servers.add(now.end);
+            servers.offer(now.end);
         }
         System.out.println(servers.size());
     }
