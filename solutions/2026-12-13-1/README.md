@@ -13,26 +13,19 @@
 N : 전송할 파일 갯수
 C : 한번에 전송 가능한 최대 파일 크기
 
-TreeMap<Integer, Integer> files (파일 크기 오름차순)
-int cnt = 0;
+files (파일 크기 오름차순)
+left = 0, right = N - 1, cnt = 0
 
-while(!files.isEmpty())
-    int min = files.getFirst()
-    int max = files.getLast();
-    
-    if((min+max) <= C)
-        files.pollFirst()
-        files.pollLast()
-        cnt++
-    else
-        files.pollLast()
-        cnt++
-
+while left <= right:
+    if left < right and files[left] + files[right] <= C:
+        left += 1
+    right -= 1
+    cnt += 1
 ```
 
 ## 복잡도
 
-- 시간 복잡도: O(N)
+- 시간 복잡도: O(N log N)
 - 공간 복잡도: O(N)
 
 ## 구현
