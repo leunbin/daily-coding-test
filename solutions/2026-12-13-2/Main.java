@@ -20,7 +20,7 @@ public class Main {
         }
 
         long left = 0;
-        long right = minTime * M;
+        long right = (long) minTime * M;
 
         while(left < right){
             long mid = left + (right - left) / 2;
